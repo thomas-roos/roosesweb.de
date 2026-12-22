@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
+	<!-- Before anything is drawn: the terminal where the browser has what the kernel needs (JSPI), else the card. -->
+	<script>if (globalThis.WebAssembly?.Suspending) document.documentElement.className = "booted";</script>
 	<title>roosesweb.de</title>
 	<link rel="stylesheet" type="text/css" href="styles.css">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,7 +17,7 @@
 			<span class="email">thomas(at)roosesweb.de</span>
 		</div>
 	</div>
-	<!-- The same card as a Linux distribution, over this one where the browser can run it. -->
+	<!-- The same card as a Linux distribution, in place of this one where the browser can run it. -->
 	<div id="term"></div>
 	<script type="module" src="os/boot.mjs"></script>
 </body>

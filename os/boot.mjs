@@ -1,7 +1,7 @@
 // Boot the card: a Linux kernel compiled to WebAssembly (unkernel.wasm) with a
-// busybox initramfs (vcard.cpio.gz), on a terminal that covers the page once
-// the shell is up. The card in index.html is the fallback: it stays when the
-// browser cannot run the kernel or something fails, and is back at poweroff.
+// busybox initramfs (vcard.cpio.gz), on a terminal that covers the page from
+// the start (index.html sets "booted"). The card in index.html is the fallback:
+// it shows only when the browser cannot run the kernel or something fails.
 const box = document.getElementById("term"), page = document.documentElement;
 const here = (file) => new URL(file, import.meta.url).href;
 const load = (tag, props) => new Promise((ok, fail) => document.head.append(Object.assign(document.createElement(tag),
@@ -22,25 +22,21 @@ async function boot() {
   term.loadAddon(fit);
   term.open(box);
   fit.fit();
-  const text = new TextDecoder();
   const vm = await createKernel({
     initrd: here("vcard.cpio.gz"),
     memoryMiB: 64,
     consoleSize: { cols: term.cols, rows: term.rows },
-    onOutput: (bytes) => {
-      term.write(bytes);
-      if (!page.classList.contains("booted") && text.decode(bytes).includes(":~# ")) {
-        page.classList.add("booted");
-        term.focus();
-      }
-    },
+    onOutput: (bytes) => term.write(bytes),
   });
+  term.focus();
   term.onData((d) => vm.write(d));
   addEventListener("resize", () => { fit.fit(); vm.resize(term.cols, term.rows); });
   await vm.exited;
+  term.write("\r\n  Reload the page to boot again.\r\n");
 }
 
-boot().catch((e) => console.info(`The card did not boot: ${e.message}`)).finally(() => {
+boot().catch((e) => {
+  console.info(`The card did not boot: ${e.message}`);
   page.classList.remove("booted");
   box.remove();
 });
