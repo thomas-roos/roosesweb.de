@@ -1,0 +1,44 @@
+{
+    "version": "1.0",
+    "description": "roosesweb.de: a tiny Linux distribution as a business card, booted in the browser by unkernel",
+    "sources": {
+        "bitbake": {
+            "git-remote": {
+                "remotes": { "origin": { "uri": "https://git.openembedded.org/bitbake" } },
+                "branch": "master",
+                "rev": "0dd44b5d62e9a820eb0a672c85a65777b5dcca28"
+            }
+        },
+        "openembedded-core": {
+            "git-remote": {
+                "remotes": { "origin": { "uri": "https://git.openembedded.org/openembedded-core" } },
+                "branch": "master",
+                "rev": "def7a72e6c33688619f567049194f6808b5849c8"
+            },
+            "path": "openembedded-core"
+        },
+        "meta-unkernel": {
+            "git-remote": {
+                "remotes": { "origin": { "uri": "https://github.com/thomas-roos/meta-unkernel.git" } },
+                "branch": "tiny",
+                "rev": "8d46555fcd1d408303f36b78a18070fbceab805d"
+            },
+            "path": "meta-unkernel"
+        }
+    },
+    "bitbake-setup": {
+        "configurations": [
+            {
+                "name": "vcard",
+                "description": "vcard-image and its kernel",
+                "bb-layers": [ "openembedded-core/meta", "meta-unkernel" ],
+                "bb-layers-file-relative": [ "meta-vcard" ],
+                "oe-fragments": [
+                    "oe-core/yocto/sstate-mirror-cdn",
+                    "distro/unkernel-tiny",
+                    "machine/unkernel"
+                ]
+            }
+        ]
+    }
+}

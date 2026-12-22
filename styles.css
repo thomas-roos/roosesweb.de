@@ -366,6 +366,37 @@ li .description {
 
 
 
+/* The card as a Linux distribution (os/boot.mjs) */
+
+#term {
+	position: fixed;
+	inset: 0;
+	background-color: #04143A;
+	visibility: hidden;
+}
+
+.booted {
+	overflow: hidden;
+}
+
+.booted #term {
+	visibility: visible;
+}
+
+/* Here and not on #term: the fit addon only subtracts the terminal's own padding. */
+#term .xterm {
+	height: 100%;
+	padding: 12px;
+}
+
+#term .xterm-viewport {
+	scrollbar-width: thin;
+	scrollbar-color: #5B6A9A transparent;
+}
+
+/* os ends */
+
+
 /* Media queries*/
 
 @media(max-width: 1024px){

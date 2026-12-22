@@ -1,0 +1,31 @@
+#!/bin/sh
+# Print a vCard (RFC 2426) as a business card. 38 columns: it fits a phone.
+B=$(printf '\033[1m') C=$(printf '\033[36m') N=$(printf '\033[0m')
+line() { printf '  %s│%s %s%-34s%s %s│%s\n' "$C" "$N" "$1" "$2" "$N" "$C" "$N"; }
+rule() { printf '  %s%s────────────────────────────────────%s%s\n' "$C" "$1" "$2" "$N"; }
+
+while IFS=: read -r key value; do
+	case $key in
+	FN) name=$value ;;
+	EMAIL*) mail=$value ;;
+	URL*) url=${value#https://} url=${url%/} ;;
+	ADR*) IFS=\; read -r _ _ street city _ zip _ <<-A
+		$value
+		A
+		;;
+	esac
+done < "${1:-/root/thomas-roos.vcf}"
+
+echo
+rule ╭ ╮
+line "" ""
+line "$B" "$name"
+line "" ""
+line "" "$street"
+line "" "$zip $city"
+line "" ""
+line "$C" "$mail"
+line "$C" "$url"
+line "" ""
+rule ╰ ╯
+echo
