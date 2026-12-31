@@ -36,7 +36,7 @@
                 "oe-fragments": [
                     "oe-core/yocto/sstate-mirror-cdn",
                     "distro/unkernel-tiny",
-                    "machine/unkernel"
+                    "machine/unkernel-wasm32"
                 ]
             }
         ]
